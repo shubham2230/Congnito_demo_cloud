@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cognito + Google Sign-In Demo</title>
+
+  <!-- AWS SDK -->
+  <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1430.0.min.js"></script>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Google Login → Cognito → S3 Access</h2>
+
+  <!-- Google Sign-in button -->
+  <div id="g_id_onload"
+       data-client_id="963891242306-csh6ke5du5dglie13ugpvrm0812kd6c3.apps.googleusercontent.com"
+       data-callback="onGoogleSignIn">
+  </div>
+  <div class="g_id_signin" data-type="standard"></div>
+
+  <p id="status">Not signed in</p>
+  <hr/>
+  <button id="listS3">List S3 Objects</button>
+  <pre id="output"></pre>
+
+  <script src="app.js"></script>
+</body>
+</html>
